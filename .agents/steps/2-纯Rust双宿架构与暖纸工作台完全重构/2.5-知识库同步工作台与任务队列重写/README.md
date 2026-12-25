@@ -4,14 +4,14 @@ kind: segment
 id: "2.5"
 step: 2
 title: 知识库同步工作台与任务队列重写
-status: planned
-status_label: 待开工
+status: completed
+status_label: 收官
 summary: 在暖纸双宿壳层中完整重写左侧空间扁平侧栏、gou.md 脱钩三态知识库树、双宿图文 Markdown 预览、任务队列与全局快捷键，并补齐全量 Vitest 回归
 ---
 
 # 2.5 知识库同步工作台与任务队列重写
 
-> 状态：**⬜ 待开工**（2026-12-25 已立案）｜ 上级：[步骤 2：纯Rust双宿架构与暖纸工作台完全重构](../README.md)
+> 状态：**✅ 收官**（2026-12-25 收官合入 `step/2`）｜ 上级：[步骤 2：纯Rust双宿架构与暖纸工作台完全重构](../README.md)
 
 ## 计划
 
@@ -27,15 +27,19 @@ summary: 在暖纸双宿壳层中完整重写左侧空间扁平侧栏、gou.md �
 
 ## 结果
 
-尚未开工（2026-12-25 已立案）。
+已完整重写飞猫助手全部核心业务工作台，零 `antd` 依赖、100% 落在 `.fds-root` 暖纸浮卡体系与 `{ transport, hostBridge }` 双宿抽象之下：
+
+- **扁平贴纸空间栏与脱钩三态树**：`SpaceSidebar` 采用透明扁平贴纸行（选中态轻浮高亮 + 内缩状态竖条）、空间搜索筛选、连接状态胶囊与同步目录快捷打开；`KnowledgeWorkspace` 完整保留 `gou.md` 复选框脱钩语义（勾选不自动展开/预览/联动已同步态）、支持搜索与同步状态筛选、悬停动作与每个节点的暖纸右键菜单（飞书在线打开修复 `F-01`、本地打开按文档/表格区分 `.md`/`.xlsx` 修复 `F-03`、资源管理器/终端/复制路径/单篇重拉/强制更新/移入回收站）。
+- **双宿图文预览与任务队列**：`MarkdownPreviewPane` 通过后端安全内联图数据实现 Tauri 与 AGY MCP 双宿本地图片显示（修复 `F-07`）与安全外链打开；`TaskQueueView` 展示实时同步进度（修复 `F-06`）、可展开错误与飞书缺权限一键申请入口，以及开始/重试/删除/清空/恢复队列。
+- **工作台总装与测试**：`FlyCatWorkbench` 串通 `Ctrl+K` 全局命令搜索、`Ctrl+,` 设置中心、`Ctrl+B` 侧栏折叠、`Ctrl+=/-/0` 原生缩放、`Ctrl+/` 快捷键速查、`Alt+←/→` 导航与同步进行中关窗确认守护；`npm run typecheck` 通过、`npm run test` 16/16 全绿、`npm run build` 与 `npm run build:agy`（`dist/agy-app.html` 713.83 KiB / 0.697 MiB，远低于 10 MiB）通过，跨宿导入边界与 CSS 作用域审计全过。
 
 ## 任务与记录
 
 | 编号 | 打算做什么 | 结果 | 记录 |
 | :---: | :--- | :--- | :--- |
-| `2.5.1` | 实现 `SpaceSidebar` 扁平侧栏与 `KnowledgeWorkspace` 脱钩三态知识库树、搜索筛选、工具栏与节点右键菜单 | 尚未开工 | — |
-| `2.5.2` | 实现 `MarkdownPreviewPane` 双宿图文预览与 `TaskQueueView` 任务队列视图 | 尚未开工 | — |
-| `2.5.3` | 接入 `Workbench` 总装、全局快捷键/命令搜索/关窗拦截与全量 Vitest 回归测试 | 尚未开工 | — |
+| `2.5.1` | 实现 `SpaceSidebar` 扁平侧栏与 `KnowledgeWorkspace` 脱钩三态知识库树、搜索筛选、工具栏与节点右键菜单 | 已实现扁平贴纸空间栏、脱钩三态知识库树、多状态筛选与全节点暖纸右键菜单，`tsc --noEmit` 通过 | `cae3532` |
+| `2.5.2` | 实现 `MarkdownPreviewPane` 双宿图文预览与 `TaskQueueView` 任务队列视图 | 已实现双宿图文 Markdown 预览（支持 F-07 内联图片与安全外链）与任务队列实时监控及权限引导，`tsc --noEmit` 通过 | `df4d316` |
+| `2.5.3` | 接入 `Workbench` 总装、全局快捷键/命令搜索/关窗拦截与全量 Vitest 回归测试 | 已完成 `FlyCatWorkbench` 总装、全局快捷键与关窗保护及 `workbench.test.tsx` 集成测试，Vitest 16/16 全绿、双宿构建与导入/CSS 边界审计全过 | `24c58e3` |
 
 ## 详细材料
 

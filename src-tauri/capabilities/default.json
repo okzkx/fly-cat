@@ -1,15 +1,22 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Capability for the main window",
+  "description": "Default desktop capabilities for main window",
   "windows": ["main"],
   "permissions": [
     "core:default",
-    "core:window:default",
+    "core:event:default",
+    "core:window:allow-set-position",
+    "core:window:allow-set-size",
     "core:window:allow-start-dragging",
-    "opener:default",
-    "opener:allow-open-path",
-    "oauth:allow-start",
-    "oauth:allow-cancel"
+    "core:window:allow-minimize",
+    "core:window:allow-maximize",
+    "core:window:allow-unmaximize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-close",
+    "core:window:allow-destroy",
+    "core:window:allow-set-title",
+    "core:webview:allow-set-webview-zoom",
+    "dialog:allow-open"
   ]
 }

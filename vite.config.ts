@@ -1,32 +1,30 @@
+import path from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-const host = process.env.TAURI_DEV_HOST;
-const devPort = Number(process.env.FLYCAT_DEV_PORT || 1430);
-
 export default defineConfig({
+  root: path.resolve(import.meta.dirname, "ui"),
+  publicDir: path.resolve(import.meta.dirname, "public"),
   plugins: [react()],
+  clearScreen: false,
   resolve: {
     alias: {
-      "@": "/src"
+      "@": path.resolve(import.meta.dirname, "ui/src")
     }
   },
-  clearScreen: false,
   server: {
-    port: devPort,
-    strictPort: false,
-    host: host || false,
-    hmr: host
-      ? {
-          protocol: "ws",
-          host,
-        }
-      : undefined,
-    watch: {
-      ignored: ["**/src-tauri/**"]
-    }
+    host: "127.0.0.1",
+    port: 1430,
+    strictPort: true
   },
-  test: {
-    environment: "node"
+  preview: {
+    host: "127.0.0.1",
+    port: 1430,
+    strictPort: true
+  },
+  build: {
+    outDir: path.resolve(import.meta.dirname, "dist"),
+    emptyOutDir: true,
+    target: "es2022"
   }
 });

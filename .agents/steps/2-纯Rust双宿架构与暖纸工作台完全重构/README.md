@@ -4,8 +4,8 @@ kind: step
 id: 2
 title: 纯Rust双宿架构与暖纸工作台完全重构
 milestone: M2
-status: planned
-status_label: 已立案待开工
+status: completed
+status_label: 全段收官
 summary: 按 projects-mgr 双宿标杆彻底重写飞猫助手：纯 Rust 业务内核、SEP-1865 MCP App 服务端、Tauri v2 无边框薄壳、暖纸三主题无 Ant Design 工作台，并清零 7 项已知缺陷
 updated_at: "2026-12-25"
 docs:
@@ -16,7 +16,7 @@ docs:
 
 # 步骤 2：纯Rust双宿架构与暖纸工作台完全重构
 
-> 状态：**⬜ 已立案待开工**（2026-12-25 立案）｜ 对应[执行路线图](../学习目标实现步骤.md)
+> 状态：**✅ 全段收官**（2026-12-25 `2.1`–`2.6` 全部收官并 `--no-ff` 合回 `master`）｜ 对应[执行路线图](../学习目标实现步骤.md)
 
 本步骤把飞猫助手（FlyCat）从早期的「单体重耦合 Tauri 原型 + 纯白 Ant Design 后台风」彻底重构为与 `projects-mgr` 一脉相承的**纯 Rust 核心 + Tauri v2 桌面端 / Antigravity MCP App 双宿暖纸工作台**，在不丢任何既有飞书同步能力的前提下，一并清零实盘查出的 7 项真实缺陷。
 
@@ -42,18 +42,22 @@ docs:
 
 ## 结果
 
-尚未开工（2026-12-25 已立案）。
+步骤 2（`2.1`–`2.6` 共 6 个分段）已全部交付并通过全链路双宿验收，正式将飞猫助手重构为与 `projects-mgr` 同标杆的纯 Rust + Tauri v2 + Antigravity MCP App 双宿暖纸工作台：
+
+- **纯 Rust 核心与无头 MCP/CLI**：根包 `feishu-docs-sync`（零 `tauri::*` 依赖）统一封装飞书 OAuth + 纯 Rust 本地回环回调（`3000–3010`）、OpenAPI 分页与 `99991400` 限频退避、Docx→Markdown 与图片本地化、表格/多维表 `.xlsx` 导出、SQLite 新鲜度、系统回收站安全删除与外部进程 `Stdio::null()` 隔离；产出纯 Rust 二进制 `feishu-docs-sync-mcp.exe`（5.11 MiB，支持 SEP-1865 39 项工具、`aux_pane`+`global` 双入口、`--help`/`--self-check`/`summary|tasks|spaces --json`，严禁泄露明文密钥或令牌）；双宿默认共享 `%LOCALAPPDATA%\feishu-docs-sync\` 并自动无损复制迁移旧版数据。
+- **Tauri v2 无边框薄壳与暖纸三主题工作台**：`src-tauri/` 瘦身为纯转发薄壳（`feishu-docs-sync.exe` 14.13 MiB，净减 15k+ 耦合代码，移除无鉴权 `local_agent.rs`）；前端彻底移除 `antd`，以 `.fds-root` 严格隔离暖纸三主题（`light`/`dark`/`warm_beige`）与离线拉丁可变字体，单文件插件 `dist/agy-app.html` 仅 715.41 KiB（远低于 10 MiB）；完整保留 `gou.md` 脱钩三态选择，交付扁平贴纸空间栏、双行防挤压知识库树、双宿图文预览、任务队列、双栏设置中心（`Ctrl+,`）、`Ctrl+K` 全局搜索、桌面原生缩放与全覆盖暖纸自定义右键菜单。
+- **缺陷清零与全链路实测证据**：[待修复清单](../待修复清单/待修复清单.md) 中 `F-01`–`F-07` 全部核销；`cargo test --workspace` 97/97 全绿、`npm run typecheck` 通过、`npm run test` 16/16 全绿；内置浏览器二轮走查（含三主题与 `720×800` 零横向溢出）全过；`scripts/build-release.ps1` 首编与二次 0.23 秒增量跳过均通过；Release 版 CLI/MCP stdio 端到端通过；真机 `feishu-docs-sync.exe` `PrintWindow` `1668×1034` 审图通过且 `WM_CLOSE` 60 ms 干净退出（`ExitCode=0`）。历史旧文档（`openspec/`、`.claude/`、`TODO.md`、`DONE.md`、`CLAUDE.md`）全部原样保留。
 
 ## 施工顺序
 
 | 段 | 文件夹 | 计划做什么 | 实际结果 | 状态 |
 | :---: | :--- | :--- | :--- | :---: |
-| **2.1** | [2.1-纯Rust业务核心与Workspace拆解](2.1-纯Rust业务核心与Workspace拆解/README.md) | 改造 Cargo Workspace、抽离零 `tauri::*` 纯 Rust 核心库、统一数据目录与旧数据迁移、内置纯 Rust OAuth 回调与系统打开安全层、根治后端 6 项缺陷 | 尚未开工 | ⬜ 待开工 |
-| **2.2** | [2.2-纯Rust-MCP服务端与插件封装](2.2-纯Rust-MCP服务端与插件封装/README.md) | 实现 SEP-1865 纯 Rust stdio MCP 服务端（`feishu-docs-sync-mcp.exe`）与 `plugin.json` / `mcp_config.json` / `SKILL.md` / `AGENTS.md` | 尚未开工 | ⬜ 待开工 |
-| **2.3** | [2.3-Tauri无边框桌面薄壳与权限体系](2.3-Tauri无边框桌面薄壳与权限体系/README.md) | 重写 `src-tauri/` 极薄桌面壳，启用无边框阴影窗口、完整 `capabilities`、启动无闪烁原生缩放与窗口几何记忆，移除 `local_agent.rs` | 尚未开工 | ⬜ 待开工 |
-| **2.4** | [2.4-双宿前端传输层与暖纸桌面壳层](2.4-双宿前端传输层与暖纸桌面壳层/README.md) | 重建 `ui/` 目录，移除 `antd`，落地双宿 `Transport` + `HostBridge`、暖纸三主题、离线可变字体、无边框顶栏、右键菜单、状态栏与双栏设置中心 | 尚未开工 | ⬜ 待开工 |
-| **2.5** | [2.5-知识库同步工作台与任务队列重写](2.5-知识库同步工作台与任务队列重写/README.md) | 完整重写空间扁平侧栏、脱钩三态知识库树、搜索筛选、双宿图文 Markdown 预览、任务队列与全局快捷键/关窗拦截 | 尚未开工 | ⬜ 待开工 |
-| **2.6** | [2.6-增量构建脚本与全链路双宿验收](2.6-增量构建脚本与全链路双宿验收/README.md) | 落地 `build-release.ps1` / `link-agy-plugin.ps1`，执行浏览器三主题走查、真机 `.exe` 截屏与 `WM_CLOSE` 3 秒退出、真实 MCP stdio 端到端实测 | 尚未开工 | ⬜ 待开工 |
+| **2.1** | [2.1-纯Rust业务核心与Workspace拆解](2.1-纯Rust业务核心与Workspace拆解/README.md) | 改造 Cargo Workspace、抽离零 `tauri::*` 纯 Rust 核心库、统一数据目录与旧数据迁移、内置纯 Rust OAuth 回调与系统打开安全层、根治后端 6 项缺陷 | 已落地纯 Rust 核心库并清零 F-01..F-06 后端缺陷（92/92 测试通过） | ✅ 收官 |
+| **2.2** | [2.2-纯Rust-MCP服务端与插件封装](2.2-纯Rust-MCP服务端与插件封装/README.md) | 实现 SEP-1865 纯 Rust stdio MCP 服务端（`feishu-docs-sync-mcp.exe`）与 `plugin.json` / `mcp_config.json` / `SKILL.md` / `AGENTS.md` | 已交付无头 MCP 二进制与插件封装（39 项工具 + 真实进程集成测试通过） | ✅ 收官 |
+| **2.3** | [2.3-Tauri无边框桌面薄壳与权限体系](2.3-Tauri无边框桌面薄壳与权限体系/README.md) | 重写 `src-tauri/` 极薄桌面壳，启用无边框阴影窗口、完整 `capabilities`、启动无闪烁原生缩放与窗口几何记忆，移除 `local_agent.rs` | 已完成薄壳瘦身与权限不变量验收（Workspace 96/96 通过，净减 15k+ 耦合代码） | ✅ 收官 |
+| **2.4** | [2.4-双宿前端传输层与暖纸桌面壳层](2.4-双宿前端传输层与暖纸桌面壳层/README.md) | 重建 `ui/` 目录，移除 `antd`，落地双宿 `Transport` + `HostBridge`、暖纸三主题、离线可变字体、无边框顶栏、右键菜单、状态栏与双栏设置中心 | 已完成去 Ant Design 暖纸双宿壳层（13/13 单测过，AGY 单文件 596.7 KB） | ✅ 收官 |
+| **2.5** | [2.5-知识库同步工作台与任务队列重写](2.5-知识库同步工作台与任务队列重写/README.md) | 完整重写空间扁平侧栏、脱钩三态知识库树、搜索筛选、双宿图文 Markdown 预览、任务队列与全局快捷键/关窗拦截 | 已完整重写暖纸业务工作台与任务队列，Vitest 16/16 全绿，AGY 单文件 713.8 KiB | ✅ 收官 |
+| **2.6** | [2.6-增量构建脚本与全链路双宿验收](2.6-增量构建脚本与全链路双宿验收/README.md) | 落地 `build-release.ps1` / `link-agy-plugin.ps1`，执行浏览器三主题走查、真机 `.exe` 截屏与 `WM_CLOSE` 3 秒退出、真实 MCP stdio 端到端实测 | 已完成增量构建、浏览器二轮走查、真机截屏/60ms 退出与 MCP 实测，核销全部 7 项缺陷 | ✅ 收官 |
 
 ## 详细材料
 
