@@ -4,8 +4,8 @@ kind: step
 id: 2
 title: 纯Rust双宿架构与暖纸工作台完全重构
 milestone: M2
-status: in_progress
-status_label: 施工中
+status: completed
+status_label: 全段收官
 summary: 按 projects-mgr 双宿标杆彻底重写飞猫助手：纯 Rust 业务内核、SEP-1865 MCP App 服务端、Tauri v2 无边框薄壳、暖纸三主题无 Ant Design 工作台，并清零 7 项已知缺陷
 updated_at: "2026-12-25"
 docs:
@@ -16,7 +16,7 @@ docs:
 
 # 步骤 2：纯Rust双宿架构与暖纸工作台完全重构
 
-> 状态：**🚧 施工中**（2026-12-25 启动，`2.1`–`2.6` 全部收官合入 `step/2`，待整步验收合回 `master`）｜ 对应[执行路线图](../学习目标实现步骤.md)
+> 状态：**✅ 全段收官**（2026-12-25 `2.1`–`2.6` 全部收官并 `--no-ff` 合回 `master`）｜ 对应[执行路线图](../学习目标实现步骤.md)
 
 本步骤把飞猫助手（FlyCat）从早期的「单体重耦合 Tauri 原型 + 纯白 Ant Design 后台风」彻底重构为与 `projects-mgr` 一脉相承的**纯 Rust 核心 + Tauri v2 桌面端 / Antigravity MCP App 双宿暖纸工作台**，在不丢任何既有飞书同步能力的前提下，一并清零实盘查出的 7 项真实缺陷。
 
@@ -42,7 +42,11 @@ docs:
 
 ## 结果
 
-尚未开工（2026-12-25 已立案）。
+步骤 2（`2.1`–`2.6` 共 6 个分段）已全部交付并通过全链路双宿验收，正式将飞猫助手重构为与 `projects-mgr` 同标杆的纯 Rust + Tauri v2 + Antigravity MCP App 双宿暖纸工作台：
+
+- **纯 Rust 核心与无头 MCP/CLI**：根包 `feishu-docs-sync`（零 `tauri::*` 依赖）统一封装飞书 OAuth + 纯 Rust 本地回环回调（`3000–3010`）、OpenAPI 分页与 `99991400` 限频退避、Docx→Markdown 与图片本地化、表格/多维表 `.xlsx` 导出、SQLite 新鲜度、系统回收站安全删除与外部进程 `Stdio::null()` 隔离；产出纯 Rust 二进制 `feishu-docs-sync-mcp.exe`（5.11 MiB，支持 SEP-1865 39 项工具、`aux_pane`+`global` 双入口、`--help`/`--self-check`/`summary|tasks|spaces --json`，严禁泄露明文密钥或令牌）；双宿默认共享 `%LOCALAPPDATA%\feishu-docs-sync\` 并自动无损复制迁移旧版数据。
+- **Tauri v2 无边框薄壳与暖纸三主题工作台**：`src-tauri/` 瘦身为纯转发薄壳（`feishu-docs-sync.exe` 14.13 MiB，净减 15k+ 耦合代码，移除无鉴权 `local_agent.rs`）；前端彻底移除 `antd`，以 `.fds-root` 严格隔离暖纸三主题（`light`/`dark`/`warm_beige`）与离线拉丁可变字体，单文件插件 `dist/agy-app.html` 仅 715.41 KiB（远低于 10 MiB）；完整保留 `gou.md` 脱钩三态选择，交付扁平贴纸空间栏、双行防挤压知识库树、双宿图文预览、任务队列、双栏设置中心（`Ctrl+,`）、`Ctrl+K` 全局搜索、桌面原生缩放与全覆盖暖纸自定义右键菜单。
+- **缺陷清零与全链路实测证据**：[待修复清单](../待修复清单/待修复清单.md) 中 `F-01`–`F-07` 全部核销；`cargo test --workspace` 97/97 全绿、`npm run typecheck` 通过、`npm run test` 16/16 全绿；内置浏览器二轮走查（含三主题与 `720×800` 零横向溢出）全过；`scripts/build-release.ps1` 首编与二次 0.23 秒增量跳过均通过；Release 版 CLI/MCP stdio 端到端通过；真机 `feishu-docs-sync.exe` `PrintWindow` `1668×1034` 审图通过且 `WM_CLOSE` 60 ms 干净退出（`ExitCode=0`）。历史旧文档（`openspec/`、`.claude/`、`TODO.md`、`DONE.md`、`CLAUDE.md`）全部原样保留。
 
 ## 施工顺序
 
