@@ -5,6 +5,7 @@
 pub mod cli;
 pub mod feishu;
 pub mod logging;
+pub mod mcp;
 pub mod model;
 pub mod render;
 pub mod security;
