@@ -4,8 +4,8 @@ kind: step
 id: 2
 title: 纯Rust双宿架构与暖纸工作台完全重构
 milestone: M2
-status: planned
-status_label: 已立案待开工
+status: in_progress
+status_label: 施工中
 summary: 按 projects-mgr 双宿标杆彻底重写飞猫助手：纯 Rust 业务内核、SEP-1865 MCP App 服务端、Tauri v2 无边框薄壳、暖纸三主题无 Ant Design 工作台，并清零 7 项已知缺陷
 updated_at: "2026-12-25"
 docs:
