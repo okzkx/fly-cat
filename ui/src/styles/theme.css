@@ -1,0 +1,231 @@
+/* 容器化暖纸三主题体系：严格收口在 .fds-root 内，对齐 projects-mgr 六级表面层次与防漂白派生规范 */
+
+.fds-root,
+.fds-root[data-theme="light"] {
+  --bg-canvas: var(--color-background-primary, #f8f4d8);
+  --bg-surface: var(--color-background-secondary, #fcfcf3);
+  --bg-elevated: var(--color-background-tertiary, #efe9ca);
+  /* 防 SEP-1865 宿主漂白：顶栏与侧栏统一由 --bg-elevated 与 --bg-canvas 派生 */
+  --bg-topbar: color-mix(in srgb, var(--bg-elevated) 62%, var(--bg-canvas));
+  --bg-rail: color-mix(in srgb, var(--bg-elevated) 44%, var(--bg-canvas));
+  --bg-rail-panel: color-mix(in srgb, var(--bg-rail) 86%, var(--bg-elevated));
+  --bg-statusbar: var(--bg-elevated);
+  --bg-card: var(--bg-surface);
+  --bg-input: var(--bg-surface);
+  --bg-hover: color-mix(in srgb, var(--fg-primary) 5.5%, transparent);
+  --bg-selected: color-mix(in srgb, var(--accent) 13%, transparent);
+
+  --fg-primary: var(--color-text-primary, #2c2a24);
+  --fg-secondary: var(--color-text-secondary, #5a574d);
+  --fg-muted: var(--color-text-tertiary, #7f7b6e);
+  --fg-on-accent: #fcfcf3;
+
+  --border: var(--color-border-primary, #ddd6b8);
+  --border-subtle: var(--color-border-secondary, #eae4ca);
+  --border-strong: color-mix(in srgb, var(--fg-primary) 20%, var(--border));
+
+  --accent: var(--color-text-info, #1b568e);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+
+  --st-ok: var(--color-text-success, #16794f);
+  --st-ok-bg: color-mix(in srgb, var(--st-ok) 13%, transparent);
+  --st-warn: var(--color-text-warning, #a6520a);
+  --st-warn-bg: color-mix(in srgb, var(--st-warn) 13%, transparent);
+  --st-info: #0c6b9a;
+  --st-info-bg: color-mix(in srgb, var(--st-info) 12%, transparent);
+  --st-danger: var(--color-text-danger, #c23030);
+  --st-danger-bg: color-mix(in srgb, var(--st-danger) 13%, transparent);
+  --st-muted: #65635a;
+  --st-muted-bg: color-mix(in srgb, var(--st-muted) 12%, transparent);
+
+  --code-bg: color-mix(in srgb, var(--fg-primary) 3.5%, var(--bg-surface));
+  --code-header-bg: color-mix(in srgb, var(--fg-primary) 6.5%, var(--bg-surface));
+  --inline-code-bg: color-mix(in srgb, var(--fg-primary) 7%, transparent);
+
+  --tree-folder: #c4841c;
+  --tree-doc: #1b568e;
+  --tree-sheet: #16794f;
+  --tree-bitable: #7b4ca8;
+
+  /* 中文字体回退链必须写在 var(...) 外侧，防宿主注入 --font-sans 时截断中文 */
+  --font-ui:
+    var(--font-sans, "Inter Variable"), "Inter Variable", "Noto Sans SC", "Source Han Sans SC",
+    "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+  --font-code:
+    var(--font-mono, "JetBrains Mono Variable"), "JetBrains Mono Variable", "Maple Mono NF CN",
+    "JetBrains Mono", "Cascadia Code", Consolas, "Noto Sans SC", ui-monospace, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 2px rgba(58, 50, 26, 0.14), 0 1px 0 rgba(58, 50, 26, 0.06);
+  --shadow-card-hover: 0 6px 18px rgba(58, 50, 26, 0.14), 0 1px 3px rgba(58, 50, 26, 0.08);
+  --shadow-pop: 0 14px 36px rgba(42, 36, 18, 0.2), 0 2px 6px rgba(42, 36, 18, 0.1);
+  --backdrop: rgba(42, 36, 18, 0.36);
+}
+
+.fds-root[data-theme="dark"] {
+  --bg-canvas: var(--color-background-primary, #121418);
+  --bg-surface: var(--color-background-secondary, #181b21);
+  --bg-elevated: var(--color-background-tertiary, #20242d);
+  --bg-topbar: color-mix(in srgb, var(--bg-surface) 72%, var(--bg-canvas));
+  --bg-rail: color-mix(in srgb, var(--bg-surface) 72%, var(--bg-canvas));
+  --bg-rail-panel: color-mix(in srgb, var(--bg-rail) 86%, var(--bg-elevated));
+  --bg-statusbar: color-mix(in srgb, var(--bg-surface) 54%, var(--bg-canvas));
+  --bg-card: color-mix(in srgb, var(--bg-elevated) 62%, var(--bg-surface));
+  --bg-input: color-mix(in srgb, var(--bg-canvas) 66%, var(--bg-surface));
+  --bg-hover: color-mix(in srgb, var(--fg-primary) 6%, transparent);
+  --bg-selected: color-mix(in srgb, var(--accent) 16%, transparent);
+
+  --fg-primary: var(--color-text-primary, #ebedf2);
+  --fg-secondary: var(--color-text-secondary, #9aa3b2);
+  --fg-muted: var(--color-text-tertiary, #6d7687);
+  --fg-on-accent: #0f1218;
+
+  --border: var(--color-border-primary, #282d38);
+  --border-subtle: var(--color-border-secondary, #1f232c);
+  --border-strong: color-mix(in srgb, var(--fg-primary) 18%, var(--border));
+
+  --accent: var(--color-text-info, #6ea0ff);
+  --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent);
+
+  --st-ok: var(--color-text-success, #34d399);
+  --st-ok-bg: color-mix(in srgb, var(--st-ok) 16%, transparent);
+  --st-warn: var(--color-text-warning, #f5b841);
+  --st-warn-bg: color-mix(in srgb, var(--st-warn) 16%, transparent);
+  --st-info: #38bdf8;
+  --st-info-bg: color-mix(in srgb, var(--st-info) 16%, transparent);
+  --st-danger: var(--color-text-danger, #f87171);
+  --st-danger-bg: color-mix(in srgb, var(--st-danger) 16%, transparent);
+  --st-muted: #94a3b8;
+  --st-muted-bg: color-mix(in srgb, var(--st-muted) 16%, transparent);
+
+  --code-bg: color-mix(in srgb, var(--fg-primary) 4.5%, var(--bg-canvas));
+  --code-header-bg: color-mix(in srgb, var(--fg-primary) 8%, var(--bg-canvas));
+  --inline-code-bg: color-mix(in srgb, var(--fg-primary) 9%, transparent);
+
+  --tree-folder: #e6b450;
+  --tree-doc: #6ea0ff;
+  --tree-sheet: #34d399;
+  --tree-bitable: #c084fc;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --backdrop: rgba(4, 6, 10, 0.62);
+}
+
+.fds-root[data-theme="warm_beige"] {
+  --bg-canvas: #fbf8ee;
+  --bg-surface: #fffdf7;
+  --bg-rail: #f5efe0;
+  --bg-rail-panel: color-mix(in srgb, var(--bg-rail) 86%, var(--bg-elevated));
+  --bg-elevated: #efe6ce;
+  --bg-topbar: #f2ead6;
+  --bg-statusbar: #efe6ce;
+  --bg-card: #fdf9ed;
+  --bg-input: #fffdf8;
+  --bg-hover: color-mix(in srgb, var(--fg-primary) 5.5%, transparent);
+  --bg-selected: color-mix(in srgb, var(--accent) 13%, transparent);
+
+  --fg-primary: #252017;
+  --fg-secondary: #5a503e;
+  --fg-muted: #827660;
+  --fg-on-accent: #fffdf8;
+
+  --border: #e1d6b8;
+  --border-subtle: #ebe1c9;
+  --border-strong: #c4b288;
+
+  --accent: #1e6a9e;
+  --accent-soft: color-mix(in srgb, var(--accent) 13%, transparent);
+
+  --st-ok: #157a55;
+  --st-ok-bg: color-mix(in srgb, var(--st-ok) 12%, transparent);
+  --st-warn: #a8600b;
+  --st-warn-bg: color-mix(in srgb, var(--st-warn) 13%, transparent);
+  --st-info: #1e6a9e;
+  --st-info-bg: color-mix(in srgb, var(--st-info) 12%, transparent);
+  --st-danger: #be2a46;
+  --st-danger-bg: color-mix(in srgb, var(--st-danger) 12%, transparent);
+  --st-muted: #766a55;
+  --st-muted-bg: color-mix(in srgb, var(--st-muted) 12%, transparent);
+
+  --code-bg: color-mix(in srgb, var(--fg-primary) 3.5%, var(--bg-surface));
+  --code-header-bg: color-mix(in srgb, var(--fg-primary) 6.5%, var(--bg-surface));
+  --inline-code-bg: color-mix(in srgb, var(--fg-primary) 7%, transparent);
+
+  --tree-folder: #bd7c1a;
+  --tree-doc: #1e6a9e;
+  --tree-sheet: #157a55;
+  --tree-bitable: #7b4ca8;
+
+  --shadow-card: 0 1px 2px rgba(58, 50, 26, 0.12), 0 1px 0 rgba(58, 50, 26, 0.05);
+  --shadow-card-hover: 0 6px 16px rgba(58, 50, 26, 0.14), 0 1px 3px rgba(58, 50, 26, 0.07);
+  --shadow-pop: 0 12px 28px rgba(38, 33, 24, 0.16), 0 1px 3px rgba(38, 33, 24, 0.09);
+  --backdrop: rgba(38, 33, 24, 0.42);
+}
+
+.fds-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-canvas);
+  color: var(--fg-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+.fds-root *,
+.fds-root *::before,
+.fds-root *::after {
+  box-sizing: border-box;
+}
+
+/* 去除鼠标点击原生粗黑框，仅保留键盘无障碍焦点环 */
+.fds-root :focus {
+  outline: none;
+}
+
+.fds-root button:focus-visible,
+.fds-root [role="button"]:focus-visible,
+.fds-root a:focus-visible,
+.fds-root input:focus-visible,
+.fds-root select:focus-visible,
+.fds-root textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 36%, transparent);
+}
+
+.fds-root .mono {
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 细滚动条 */
+.fds-root ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.fds-root ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.fds-root ::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--fg-muted) 28%, transparent);
+  border-radius: 99px;
+}
+
+.fds-root ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--fg-muted) 46%, transparent);
+}
