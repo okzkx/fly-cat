@@ -1,0 +1,11 @@
+/* 仅独立桌面端与浏览器预览入口导入（AGY MCP App 嵌入入口绝不导入，零宿主页污染） */
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
