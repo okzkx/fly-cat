@@ -1,208 +1,105 @@
-# 飞猫助手 (FlyCat)
+# 飞猫助手 (FlyCat / feishu_docs_sync)
 
-将飞书知识库文档同步到本地的 **Tauri + React** 桌面应用。适合需要在本地 Markdown、图片与导出文件中离线管理飞书知识库内容的团队与个人。
+将飞书知识库文档与表格离线同步到本地的**双宿工作台应用**：同一套纯 Rust 核心库与暖纸浮卡 React 界面，同时交付 **Tauri v2 无边框桌面端** 与 **Antigravity SEP-1865 MCP App 插件**，并附带无头纯 Rust CLI。
 
-**简体中文说明**（集中排版，与本文信息一致）：[README.zh-CN.md](./README.zh-CN.md)
+**简体中文详细说明**：[README.zh-CN.md](./README.zh-CN.md)
 
-## 目录
+## 核心特性
 
-- [简体中文说明](./README.zh-CN.md)
-- [功能亮点](#功能亮点)
-- [界面与素材说明](#界面与素材说明)
-- [使用流程](#使用流程)
-- [快速开始](#快速开始)
-  - [安装](#安装)
-  - [使用](#使用)
-- [技术栈](#技术栈)
-- [开发指南](#开发指南)
-  - [环境要求](#环境要求)
-  - [安装依赖](#安装依赖)
-  - [开发模式](#开发模式)
-  - [OAuth 回调地址](#oauth-回调地址)
-  - [构建](#构建)
-  - [运行测试](#运行测试)
-  - [类型检查](#类型检查)
-- [OpenCat 工作流](#opencat-工作流)
-  - [环境检查 opencat-check](#环境检查-opencat-check)
-  - [主工作流 opencat-task](#主工作流-opencat-task)
-  - [Git 策略](#git-策略)
-  - [PowerShell 注意事项](#powershell-注意事项)
-  - [致谢 opencat-workflows](#致谢-opencat-workflows)
-- [项目结构](#项目结构)
-- [许可证](#许可证)
-
-## 功能亮点
-
-- **飞书知识库同步** — 支持将飞书知识库文档同步为本地 Markdown
-- **图片本地化** — 自动下载并本地化文档中的图片资源
-- **增量同步** — 仅同步变更内容，提高效率
-- **桌面应用** — 原生桌面体验，支持 Windows、macOS、Linux
-- **实时状态** — 可视化同步进度与状态展示
-
-## 界面与素材说明
-
-当前仓库附带一张应用界面截图，展示知识库树、同步范围与批量操作区的实际样式：
-
-![飞猫助手界面截图](./.claude/docs/show.png)
-
-若需体验完整交互流程，请在本地按下方 [开发模式](#开发模式) 或安装包启动应用后查看。
-
-## 使用流程
-
-1. 启动飞猫助手
-2. 使用飞书账号完成登录授权
-3. 在知识库树中选择要同步的范围
-4. 设置本地同步目录
-5. 开始同步并在工作区中查看输出的 Markdown / 导出文件
-
-## 快速开始
-
-### 安装
-
-1. 在 [**Releases**](https://github.com/okzkx/fly-cat/releases) 页面下载对应平台的安装包  
-2. 运行安装程序完成安装
-
-### 使用
-
-1. 启动飞猫助手  
-2. 使用飞书账号登录授权  
-3. 选择要同步的知识库范围  
-4. 设置本地同步目录  
-5. 点击开始同步  
+- **纯 Rust 双宿架构**：根包 `feishu-docs-sync`（零 `tauri::*` 依赖）统一承载飞书 OAuth 授权与纯 Rust 本地回调监听、OpenAPI 分页与 `99991400` 限频退避、Docx→Markdown 与图片本地化、电子表格/多维表格 `.xlsx` 导出、SQLite 版本新鲜度检测、系统回收站安全删除与 SEP-1865 MCP 服务端；`src-tauri/` 仅保留无边框窗口、原生缩放与命令转发薄壳。
+- **桌面端 + AGY 插件共享数据目录**：桌面端与 Antigravity 插件默认共享 `%LOCALAPPDATA%\feishu-docs-sync\`，首次升级自动无损复制迁移旧版 `%APPDATA%\com.feishu-docs-sync\` 的配置与登录态；严禁向用户同步目录写入应用私有配置或日志（仅保留兼容的 `.feishu-sync-manifest.json`、`.freshness-metadata.db` 与输出文档/图片）。
+- **暖纸浮卡三主题（零 Ant Design）**：默认暖纸浅色 `light`（`#f8f4d8` 画布 / `#fcfcf3` 浮卡 / `#f2eccd` 顶栏 / `#1b568e` 深墨蓝），配 `dark` 与 `warm_beige`；离线拉丁可变字体（`Inter Variable` + `JetBrains Mono Variable`）；AGY 宿主单文件产物 `dist/agy-app.html` 体积约 700 KiB（远低于 10 MiB 门禁）。
+- **脱钩三态选择与全套工作台体验**：严格保持 `gou.md` 复选框脱钩语义（勾选仅表达同步范围，不联动已同步状态或触发预览）；内置扁平贴纸空间侧栏、目录树搜索与同步状态筛选、双宿图文 Markdown 预览、任务队列与飞书缺权限一键引导、双栏设置中心（`Ctrl+,`）、全局命令搜索（`Ctrl+K`）、桌面原生缩放（`Ctrl+=/-/0`）与全覆盖暖纸自定义右键菜单。
+- **凭据安全与回收站删除**：MCP 工具与前端引导接口绝不回传明文 `appSecret` 或原始 OAuth token；删除已同步文档与无引用 `_assets/` 一律移入系统回收站（`trash` crate）。
 
 ## 技术栈
 
-| 技术 | 版本 | 说明 |
-|------|------|------|
-| [Tauri](https://tauri.app/) | 2.x | 跨平台桌面应用框架 |
-| [React](https://react.dev/) | 19 | 前端 UI 框架 |
-| [TypeScript](https://www.typescriptlang.org/) | 5.x | 类型安全的 JavaScript |
-| [Ant Design](https://ant.design/) | 6.x | React UI 组件库 |
-| [Vite](https://vitejs.dev/) | 7.x | 前端构建工具 |
-| [Rust](https://www.rust-lang.org/) | - | Tauri 后端语言 |
+| 层级 | 技术 | 说明 |
+| :--- | :--- | :--- |
+| 纯 Rust 核心 & MCP/CLI | Rust (Edition 2024) + `rusqlite` + `ureq` + `trash` | 零 `tauri::*` 依赖，产出库与 `feishu-docs-sync-mcp.exe` |
+| 桌面原生壳 | Tauri v2 (`src-tauri`) + `tauri-plugin-dialog` | 无边框阴影窗口、启动无闪烁原生缩放、多屏几何记忆、`WM_CLOSE` 守护 |
+| 双宿前端 | React 19 + TypeScript 5 + Vite 7 + `vite-plugin-singlefile` | 零 Ant Design，双宿统一 `{ transport, hostBridge }` |
+| 插件协议 | SEP-1865 (`@modelcontextprotocol/ext-apps`) | 支持 Antigravity 右侧 Aux Pane 与全屏 Global 模式 |
 
-## 开发指南
+## 快速开始与开发命令
 
 ### 环境要求
 
-- Node.js 18+
-- Rust（通过 [rustup](https://rustup.rs/) 安装）
-- pnpm / npm / yarn
+- Node.js 18+ 与 npm
+- Rust 工具链（支持 Edition 2024）
+- Windows PowerShell 7（`pwsh`，用于增量构建与插件注册脚本）
 
-### 安装依赖
+### 安装与日常开发
 
 ```bash
+# 安装前端依赖
 npm install
+
+# 启动本地 Vite 预览（127.0.0.1:1430，自带完整演示数据，便于浏览器可视化调试）
+npm run dev
+
+# 启动 Tauri v2 桌面端开发模式
+npm run tauri:dev
 ```
 
-### 开发模式
+### 飞书 OAuth 回调地址配置
+
+在飞书开放平台应用后台的「安全设置 -> 重定向 URL」中预先配置以下本地回环地址：
+
+- `http://localhost:3000/callback` ～ `http://localhost:3010/callback`
+
+### 测试与检查
 
 ```bash
-npm run tauri dev
-```
+# 纯 Rust 核心、MCP stdio 真实子进程集成测试与桌面权限/CSP 测试
+cargo test --workspace
 
-`npm run tauri dev` 会优先尝试 `localhost:1430`，若该端口已被占用，会自动回退到附近可用端口并让 Tauri 使用同一开发地址。
-
-### OAuth 回调地址
-
-在飞书开放平台应用中预先配置以下桌面 OAuth 回调地址：
-
-- `http://localhost:3000/callback`
-- `http://localhost:3001/callback`
-- `http://localhost:3002/callback`
-- `http://localhost:3003/callback`
-- `http://localhost:3004/callback`
-- `http://localhost:3005/callback`
-- `http://localhost:3006/callback`
-- `http://localhost:3007/callback`
-- `http://localhost:3008/callback`
-- `http://localhost:3009/callback`
-- `http://localhost:3010/callback`
-
-若授权页提示本地回调初始化失败，请检查上述 localhost 端口范围是否被其他应用占用。
-
-### 构建
-
-```bash
-npm run tauri build
-```
-
-### 运行测试
-
-```bash
-npm run test
-```
-
-### 类型检查
-
-```bash
+# 前端 TypeScript 类型检查与 Vitest 单测 / 工作台集成测试
 npm run typecheck
+npm run test
+
+# 无头 CLI 自检与同步摘要（支持 --json）
+cargo run --bin feishu-docs-sync-mcp -- --self-check
+cargo run --bin feishu-docs-sync-mcp -- summary --json
 ```
 
-## OpenCat 工作流
+### 增量发布构建与 Antigravity 插件注册
 
-项目内置 OpenCat skill，用于在 OpenSpec 变更流里执行环境检查、分阶段实现、归档与 Git 集成。
+```bash
+# SHA-256 指纹增量构建全部四目标：ui -> agy -> mcp -> desktop
+# 自动避让运行中的 .exe 并校验 dist/agy-app.html < 10 MiB
+pwsh -NoProfile -File scripts/build-release.ps1
 
-### 环境检查 opencat-check
+# 仅检查哪些目标需要重编 / 强制全量重编
+pwsh -NoProfile -File scripts/build-release.ps1 -CheckOnly
+pwsh -NoProfile -File scripts/build-release.ps1 -Force
 
-在开始 `opencat-task` 前，先运行 `opencat-check`。它负责：
-
-- 检查 `git`、`node`、`npm`、`openspec`
-- 必要时补装 OpenSpec CLI
-- 检查仓库依赖是否已安装
-- 确认当前环境是否可以继续执行 OpenCat 工作流
-
-### 主工作流 opencat-task
-
-`opencat-task` 是带 Git 检查点与可复用 worktree 的 OpenSpec 一体化流程，核心步骤如下：
-
-1. 在主工程中完成 `purpose` 阶段（proposal / change 产物生成与校验）。
-2. `purpose` 通过后创建 `opencat/<change-name>` 分支，并提交一次 `purpose commit`。
-3. 在可复用的 linked worktree 中执行 `apply`，完成后提交 `apply commit`。
-4. `archive` 前将工作分支 rebase 到最新主干，再执行归档与中文归档报告生成。
-5. `archive` 完成后提交 `archive commit`（标题与正文可基于 `change-report.zh-CN.md` 摘要）。
-6. 回到主工程将工作分支 `merge --no-ff` 回主干，删除任务分支，保留 linked worktree 供下次复用。
-
-### Git 策略
-
-- `purpose`、`apply`、`archive` 分别形成独立检查点提交  
-- `apply` 之前不进入 worktree，避免 proposal 阶段过早切换隔离环境  
-- `archive` 之前先同步并 rebase 到最新主干，减少最终合并偏差  
-- 最终使用 `git merge --no-ff` 保留完整分支历史  
-- 普通 rebase/merge 冲突由自动化流程优先处理；无法可靠判断时再人工介入  
-- linked worktree 默认保留，不在每次任务结束时删除  
-
-### PowerShell 注意事项
-
-Windows PowerShell 下执行 Git 提交时，避免使用 bash 风格语法：
-
-- 不要使用 `$(cat <<'EOF' ...)` 这类 heredoc 写法  
-- 不要使用 `&&` 串联多条 Git 命令  
-- 推荐使用 PowerShell here-string 或分步执行  
-
-### 致谢 opencat-workflows
-
-本文档所述 OpenCat 技能（`opencat-check`、`opencat-cleanup`、`opencat-task`、`opencat-work`）来自开源插件 **[opencat-workflows](https://github.com/okzkx/opencat-workflows)**。感谢上游维护者与社区贡献。
+# 构建 AGY 插件产物并幂等写入 ~/.gemini/config/plugins.json
+pwsh -NoProfile -File scripts/link-agy-plugin.ps1
+```
 
 ## 项目结构
 
-```
-feishu-docs-sync/
-├── src/                    # 前端源码
-│   ├── components/         # React 组件
-│   ├── services/           # 服务层
-│   ├── types/              # TypeScript 类型定义
-│   ├── utils/              # 工具函数
-│   └── App.tsx             # 主应用组件
-├── src-tauri/              # Tauri 后端 (Rust)
-│   ├── src/
-│   │   ├── commands.rs     # Tauri 命令
-│   │   ├── sync.rs         # 同步逻辑
-│   │   └── lib.rs          # 入口
-│   └── Cargo.toml          # Rust 依赖
-├── tests/                  # 测试文件
-├── openspec/               # 项目规范和变更管理
-└── package.json            # Node.js 配置
+```text
+feishu_docs_sync/
+├── Cargo.toml                  # Rust Workspace 根包（纯业务核心 + feishu-docs-sync-mcp）
+├── src/                        # 纯 Rust 核心（零 tauri 依赖）
+│   ├── feishu/                 # 飞书 OpenAPI 客户端与纯 Rust OAuth 回调监听
+│   ├── mcp/                    # SEP-1865 stdio MCP 服务端与工具派发
+│   ├── model/ render/ security/ service/ storage/ sync/
+│   └── bin/feishu-docs-sync-mcp.rs
+├── src-tauri/                  # Tauri v2 无边框极薄桌面外壳（feishu-docs-sync.exe）
+├── ui/                         # 双宿 React 前端（Tauri 桌面 + AGY 单文件插件）
+│   ├── src/transport/          # TauriTransport / McpAppTransport / PreviewTransport
+│   ├── src/host/               # TauriHostBridge / AgyHostBridge / PreviewHostBridge
+│   ├── src/styles/             # 暖纸三主题（.fds-root 严格隔离）与离线可变字体
+│   ├── src/components/         # TopBar / SpaceSidebar / KnowledgeWorkspace / Preview / TaskQueue / SettingsModal / ContextMenu
+│   └── tests/                  # Vitest 领域工具、壳层与完整工作台集成测试
+├── tests/mcp_stdio.rs          # 真实 MCP 子进程 stdio 集成测试
+├── scripts/                    # build-release.ps1 增量构建 & link-agy-plugin.ps1 插件注册
+├── plugin.json / mcp_config.json / skills/ / assets/   # Antigravity 插件清单与资源
+├── AGENTS.md                   # 工程架构红线与验收命令
+└── .agents/steps/              # agy-steps/v1 开发路线图与分段验收正本（历史旧文档均原样保留）
 ```
 
 ## 许可证

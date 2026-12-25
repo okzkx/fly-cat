@@ -109,6 +109,10 @@ export const FlyCatWorkbench: React.FC<WorkbenchProps> = ({
   const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogState | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [windowMaximized, setWindowMaximized] = useState(false);
+  const [narrowViewport, setNarrowViewport] = useState(
+    () => typeof window !== "undefined" && window.innerWidth <= 820
+  );
+  const [narrowSidebarOpen, setNarrowSidebarOpen] = useState(false);
   const [refreshingAll, setRefreshingAll] = useState(false);
   const [busyAction, setBusyAction] = useState<string | null>(null);
 
@@ -148,6 +152,18 @@ export const FlyCatWorkbench: React.FC<WorkbenchProps> = ({
   useEffect(() => {
     activeSyncRef.current = tasks.some((t) => t.status === "syncing");
   }, [tasks]);
+
+  useEffect(() => {
+    const onResize = () => {
+      const nextNarrow = window.innerWidth <= 820;
+      setNarrowViewport(nextNarrow);
+      if (!nextNarrow) {
+        setNarrowSidebarOpen(false);
+      }
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   const reloadStatusesAndFreshness = useCallback(
     async (root: string | null) => {
@@ -835,19 +851,27 @@ export const FlyCatWorkbench: React.FC<WorkbenchProps> = ({
     ];
   }, [syncRoot, transport, refreshBootstrap]);
 
+  const effectiveSidebarVisible = narrowViewport ? narrowSidebarOpen : !prefs.sidebarCollapsed;
+
   return (
     <div className="fds-root" data-theme={prefs.theme}>
       <ContextMenuProvider buildFallbackItems={buildFallbackContextMenu}>
         <TopBar
           hostBridge={hostBridge}
           activeTopic={prefs.activeTopic}
-          sidebarCollapsed={prefs.sidebarCollapsed}
+          sidebarCollapsed={!effectiveSidebarVisible}
           activeTasksCount={activeTasksCount}
           user={bootstrap?.user ?? null}
           connected={Boolean(bootstrap?.connectionValidation?.usable)}
           windowMaximized={windowMaximized}
           refreshing={refreshingAll}
-          onToggleSidebar={() => updatePreferences({ sidebarCollapsed: !prefs.sidebarCollapsed })}
+          onToggleSidebar={() => {
+            if (narrowViewport) {
+              setNarrowSidebarOpen((v) => !v);
+            } else {
+              updatePreferences({ sidebarCollapsed: !prefs.sidebarCollapsed });
+            }
+          }}
           onSelectTopic={handleSelectTopic}
           onOpenSearch={() => {
             setSearchOpen(true);
@@ -861,7 +885,7 @@ export const FlyCatWorkbench: React.FC<WorkbenchProps> = ({
         />
 
         <div className="fds-body">
-          {!prefs.sidebarCollapsed && (
+          {effectiveSidebarVisible && (
             <SpaceSidebar
               width={prefs.sidebarWidth}
               spaces={spaces}
@@ -871,7 +895,10 @@ export const FlyCatWorkbench: React.FC<WorkbenchProps> = ({
               freshnessMap={freshnessMap}
               syncRoot={syncRoot}
               connectionValidation={bootstrap?.connectionValidation ?? null}
-              onSelectSpace={handleSelectSpace}
+              onSelectSpace={(spaceId) => {
+                handleSelectSpace(spaceId);
+                if (narrowViewport) setNarrowSidebarOpen(false);
+              }}
               onSyncSingleSpace={(space) =>
                 void runSyncForSources([
                   {

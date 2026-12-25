@@ -1,11 +1,14 @@
 use std::path::PathBuf;
 
-/// 统一命令行启动参数（桌面端与无头 MCP 服务端共用）
+/// 统一命令行启动参数（桌面端与无头 MCP/CLI 服务端共用）
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct CliOptions {
     pub mcp_mode: bool,
+    pub show_help: bool,
     pub show_version: bool,
     pub self_check: bool,
+    pub json_output: bool,
+    pub subcommand: Option<String>,
     pub data_dir: Option<PathBuf>,
     pub plugin_root: Option<PathBuf>,
     pub app_html: Option<PathBuf>,
@@ -39,8 +42,10 @@ where
         let arg = items[idx].as_str();
         match arg {
             "--mcp" => opts.mcp_mode = true,
+            "--help" | "-h" => opts.show_help = true,
             "--version" | "-V" => opts.show_version = true,
             "--self-check" => opts.self_check = true,
+            "--json" => opts.json_output = true,
             "--data-dir" | "--data_dir" | "--state-dir" => {
                 if let Some(next) = items.get(idx + 1) {
                     if !next.starts_with("--") {
@@ -92,6 +97,8 @@ where
                     if !t.is_empty() {
                         opts.open_settings = Some(t.to_string());
                     }
+                } else if !arg.starts_with('-') && opts.subcommand.is_none() {
+                    opts.subcommand = Some(arg.to_string());
                 }
             }
         }
@@ -148,5 +155,16 @@ mod tests {
         assert_eq!(opts.data_dir, None);
         assert!(opts.mcp_mode);
         assert!(opts.show_version);
+    }
+
+    #[test]
+    fn parses_headless_subcommand_help_and_json() {
+        let opts = parse_cli_args(["summary", "--json", "--data-dir", "C:/tmp/fds"]);
+        assert_eq!(opts.subcommand.as_deref(), Some("summary"));
+        assert!(opts.json_output);
+        assert_eq!(opts.data_dir, Some(PathBuf::from("C:/tmp/fds")));
+
+        let help = parse_cli_args(["--help"]);
+        assert!(help.show_help);
     }
 }
