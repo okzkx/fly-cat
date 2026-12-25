@@ -468,70 +468,95 @@ export const KnowledgeWorkspace: React.FC<KnowledgeWorkspaceProps> = ({
           </span>
 
           <div className="fds-tree-label">
-            <span className="fds-tree-title" title={node.displayPath}>
-              {node.title}
-            </span>
+            <div className="fds-tree-primary">
+              <span className="fds-tree-title" title={node.displayPath}>
+                {node.title}
+              </span>
 
-            {node.localOnlyNotOnRemote && (
-              <span className="fds-badge fds-badge-warn" title="本地保留已同步文件，但远端知识库已移除；选中同步将自动移入回收站清理">
-                远端无
-              </span>
-            )}
+              {node.localOnlyNotOnRemote && (
+                <span
+                  className="fds-badge fds-badge-warn"
+                  title="本地保留已同步文件，但远端知识库已移除；选中同步将自动移入回收站清理"
+                >
+                  远端无
+                </span>
+              )}
 
-            {node.objType === "sheet" && (
-              <span className="fds-badge fds-badge-ok" style={{ height: 18 }}>
-                表格
-              </span>
-            )}
-            {node.objType === "bitable" && (
-              <span className="fds-badge fds-badge-info" style={{ height: 18 }}>
-                多维表
-              </span>
-            )}
+              {node.objType === "sheet" && (
+                <span className="fds-badge fds-badge-ok" style={{ height: 18 }}>
+                  表格
+                </span>
+              )}
+              {node.objType === "bitable" && (
+                <span className="fds-badge fds-badge-info" style={{ height: 18 }}>
+                  多维表
+                </span>
+              )}
 
-            {(localVer || remoteVer) && node.kind !== "folder" && (
-              <span className="fds-tree-ver mono" title="本地已同步飞书版本 / 远端最新版本">
-                本地 {localVer || "—"} / 远端 {remoteVer || "—"}
-              </span>
-            )}
+              {inActiveSync && <span className="fds-badge fds-badge-info">同步中</span>}
+              {!inActiveSync && st?.status === "failed" && (
+                <span className="fds-badge fds-badge-danger">同步失败</span>
+              )}
+              {!inActiveSync &&
+                st?.status !== "synced" &&
+                st?.status !== "failed" &&
+                subtreeStats &&
+                subtreeStats.total > 0 && (
+                  <span
+                    className={`fds-badge ${
+                      subtreeStats.synced === subtreeStats.total
+                        ? "fds-badge-ok"
+                        : "fds-badge-muted"
+                    }`}
+                  >
+                    {subtreeStats.synced}/{subtreeStats.total} 已同步
+                  </span>
+                )}
+              {isSynced && !isChecking && fr?.status === "updated" && (
+                <span
+                  className="fds-badge fds-badge-warn"
+                  title={`远端已更新至版本 ${fr.remoteVersion}`}
+                >
+                  有更新
+                </span>
+              )}
+            </div>
 
-            {inActiveSync ? (
-              <span className="fds-badge fds-badge-info">同步中</span>
-            ) : st?.status === "synced" ? (
-              <span className="fds-badge fds-badge-ok">
-                已同步 {formatShortTime(st.lastSyncedAt)}
-              </span>
-            ) : st?.status === "failed" ? (
-              <span className="fds-badge fds-badge-danger">同步失败</span>
-            ) : subtreeStats && subtreeStats.total > 0 ? (
-              <span
-                className={`fds-badge ${
-                  subtreeStats.synced === subtreeStats.total ? "fds-badge-ok" : "fds-badge-muted"
-                }`}
-              >
-                {subtreeStats.synced}/{subtreeStats.total} 已同步
-              </span>
-            ) : null}
+            {node.kind !== "folder" &&
+              (localVer ||
+                remoteVer ||
+                st?.status === "synced" ||
+                (isSynced && isChecking) ||
+                (isSynced && !isChecking && fr?.status === "error")) && (
+                <div className="fds-tree-meta">
+                  {(localVer || remoteVer) && (
+                    <span
+                      className="fds-tree-ver mono"
+                      title="本地已同步飞书版本 / 远端最新版本"
+                    >
+                      本地 {localVer || "—"} / 远端 {remoteVer || "—"}
+                    </span>
+                  )}
 
-            {isSynced && isChecking && (
-              <span className="fds-badge fds-badge-muted">检测中…</span>
-            )}
-            {isSynced && !isChecking && fr?.status === "updated" && (
-              <span
-                className="fds-badge fds-badge-warn"
-                title={`远端已更新至版本 ${fr.remoteVersion}`}
-              >
-                有更新
-              </span>
-            )}
-            {isSynced && !isChecking && fr?.status === "error" && (
-              <span
-                className="fds-badge fds-badge-danger"
-                title={fr.error ?? "新鲜度检测失败"}
-              >
-                检测异常
-              </span>
-            )}
+                  {!inActiveSync && st?.status === "synced" && (
+                    <span className="fds-badge fds-badge-ok fds-badge-xs">
+                      已同步 {formatShortTime(st.lastSyncedAt)}
+                    </span>
+                  )}
+
+                  {isSynced && isChecking && (
+                    <span className="fds-badge fds-badge-muted fds-badge-xs">检测中…</span>
+                  )}
+                  {isSynced && !isChecking && fr?.status === "error" && (
+                    <span
+                      className="fds-badge fds-badge-danger fds-badge-xs"
+                      title={fr.error ?? "新鲜度检测失败"}
+                    >
+                      检测异常
+                    </span>
+                  )}
+                </div>
+              )}
           </div>
 
           <div className="fds-tree-actions" onClick={(e) => e.stopPropagation()}>
@@ -589,7 +614,10 @@ export const KnowledgeWorkspace: React.FC<KnowledgeWorkspaceProps> = ({
 
           {selectionSummary ? (
             <>
-              <span className="fds-badge fds-badge-info" title={selectionSummary.displayPath}>
+              <span
+                className="fds-badge fds-badge-info fds-selection-badge"
+                title={selectionSummary.displayPath}
+              >
                 已选：{selectionSummary.displayPath}
               </span>
               <button type="button" className="fds-chip" onClick={onClearSelection}>
@@ -597,8 +625,8 @@ export const KnowledgeWorkspace: React.FC<KnowledgeWorkspaceProps> = ({
               </button>
             </>
           ) : (
-            <span className="fds-badge fds-badge-muted">
-              未勾选（同步 / 刷新默认覆盖全部 {spaces.length} 个空间）
+            <span className="fds-badge fds-badge-muted fds-selection-badge">
+              未勾选（默认覆盖全部 {spaces.length} 个空间）
             </span>
           )}
         </div>

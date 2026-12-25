@@ -27,7 +27,7 @@ const THEME_CARDS: Array<{
   {
     mode: "light",
     label: "暖纸浅色",
-    desc: "默认推荐 · 温润低反光暖纸与象牙浮卡",
+    desc: "默认推荐 · 低反光暖纸与象牙浮卡",
     top: "#f2eccd",
     canvas: "#f8f4d8",
     rail: "#f3edd0",
@@ -313,7 +313,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                               </div>
                             </div>
                             <div style={{ fontWeight: 600, fontSize: 12.5 }}>{card.label}</div>
-                            <div style={{ fontSize: 11, color: "var(--fg-muted)" }}>
+                            <div style={{ fontSize: 11, lineHeight: 1.45, color: "var(--fg-muted)" }}>
                               {card.desc}
                             </div>
                           </button>

@@ -2,6 +2,8 @@
 
 .fds-root .fds-ctx-surface {
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -256,7 +258,10 @@
 
 /* === 2. 主体布局：左侧空间监控栏 + 可拖拽分隔 + 右侧工作台 === */
 .fds-root .fds-body {
+  position: relative;
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
   min-height: 0;
   display: flex;
   overflow: hidden;
@@ -602,9 +607,28 @@
   background: var(--st-muted-bg);
 }
 
+.fds-root .fds-badge-xs {
+  height: 17px;
+  padding: 0 5px;
+  font-size: 10.5px;
+}
+
+.fds-root .fds-selection-badge {
+  display: inline-block;
+  max-width: min(320px, 100%);
+  line-height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
 /* === 4. 知识库双栏工作区（树 + Markdown 预览浮卡） === */
 .fds-root .fds-split {
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
   min-height: 0;
   display: flex;
   gap: 12px;
@@ -620,27 +644,30 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  max-width: 100%;
   min-height: 0;
   overflow: hidden;
 }
 
 .fds-root .fds-tree-pane {
   flex: 1.15;
-  min-width: 320px;
+  min-width: 280px;
 }
 
 .fds-root .fds-preview-pane {
   flex: 1;
-  min-width: 320px;
+  min-width: 280px;
 }
 
 .fds-root .fds-card-head {
-  padding: 9px 12px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
   flex-shrink: 0;
   background: color-mix(in srgb, var(--bg-canvas) 38%, var(--bg-card));
 }
@@ -683,8 +710,8 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: 32px;
-  padding: 4px 8px;
+  min-height: 34px;
+  padding: 5px 8px;
   border-radius: 7px;
   border: 1px solid transparent;
   cursor: pointer;
@@ -755,12 +782,31 @@
   flex: 1;
   min-width: 0;
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+}
+
+.fds-root .fds-tree-primary {
+  display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+}
+
+.fds-root .fds-tree-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  min-width: 0;
 }
 
 .fds-root .fds-tree-title {
+  flex: 0 1 auto;
+  min-width: 0;
   font-size: 13px;
+  font-weight: 500;
   color: var(--fg-primary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1242,7 +1288,7 @@
 }
 
 .fds-root .fds-theme-card {
-  padding: 10px;
+  padding: 12px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border);
   background: var(--bg-canvas);
@@ -1251,7 +1297,7 @@
   font-family: var(--font-ui);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
   transition: border-color 0.12s ease, transform 0.12s ease;
 }
 
@@ -1478,20 +1524,51 @@
 }
 
 /* 响应式窄屏保护（AGY 侧栏 / 130% 缩放） */
-@media (max-width: 1120px) {
-  .fds-root .fds-brand-sub {
+@media (max-width: 960px) {
+  .fds-root .fds-brand-sub,
+  .fds-root .fds-topbar-btn .kbd-hint {
     display: none;
   }
   .fds-root .fds-split {
     flex-direction: column;
+    padding: 8px 10px;
+    gap: 8px;
   }
-  .fds-root .fds-tree-pane,
-  .fds-root .fds-preview-pane {
+  .fds-root .fds-tree-pane {
+    flex: 1 1 46%;
     min-width: 0;
+    min-height: 160px;
+  }
+  .fds-root .fds-preview-pane {
+    flex: 1 1 54%;
+    min-width: 0;
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 820px) {
+  .fds-root .fds-sidebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 40;
+    max-width: min(260px, 78vw);
+    box-shadow: var(--shadow-pop);
+  }
+  .fds-root .fds-subbar {
+    padding: 7px 10px;
+    gap: 6px;
+  }
+  .fds-root .fds-status-path {
+    max-width: 180px;
   }
 }
 
 @media (max-width: 760px) {
+  .fds-root .fds-user-name {
+    display: none;
+  }
   .fds-root .fds-settings-body {
     flex-direction: column;
   }
