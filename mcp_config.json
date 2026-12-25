@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "feishu-docs-sync": {
+      "command": "./target/release/feishu-docs-sync-mcp.exe",
+      "args": [
+        "--mcp",
+        "--plugin-root=${PLUGIN_ROOT}",
+        "--data_dir=${PLUGIN_DATA}"
+      ]
+    }
+  }
+}
