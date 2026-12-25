@@ -1,0 +1,62 @@
+---
+schema: agy-steps/v1
+kind: step
+id: 2
+title: 纯Rust双宿架构与暖纸工作台完全重构
+milestone: M2
+status: planned
+status_label: 已立案待开工
+summary: 按 projects-mgr 双宿标杆彻底重写飞猫助手：纯 Rust 业务内核、SEP-1865 MCP App 服务端、Tauri v2 无边框薄壳、暖纸三主题无 Ant Design 工作台，并清零 7 项已知缺陷
+updated_at: "2026-12-25"
+docs:
+  plans:
+    - title: 施工计划：纯Rust双宿架构与暖纸工作台完全重构
+      path: 施工计划：纯Rust双宿架构与暖纸工作台完全重构.md
+---
+
+# 步骤 2：纯Rust双宿架构与暖纸工作台完全重构
+
+> 状态：**⬜ 已立案待开工**（2026-12-25 立案）｜ 对应[执行路线图](../学习目标实现步骤.md)
+
+本步骤把飞猫助手（FlyCat）从早期的「单体重耦合 Tauri 原型 + 纯白 Ant Design 后台风」彻底重构为与 `projects-mgr` 一脉相承的**纯 Rust 核心 + Tauri v2 桌面端 / Antigravity MCP App 双宿暖纸工作台**，在不丢任何既有飞书同步能力的前提下，一并清零实盘查出的 7 项真实缺陷。
+
+## 计划
+
+### 为什么要做这一步
+
+1. **架构债过重**：旧版 `src-tauri/src/commands.rs` 膨胀到 164KB 且强耦合 `tauri::*`，无法直接复用到 MCP 服务端或无头 CLI；为浏览器调试硬塞的 `local_agent.rs` HTTP 服务还缺写鉴权、前端残留大量已废弃的 `src/services/*`。
+2. **缺少 AGY MCP App 双宿形态**：无法作为原生 SEP-1865 插件在 Antigravity 侧栏或全屏直接打开并共享同一套 Rust 内核与本地数据目录。
+3. **视觉与桌面质感差距大**：旧版采用 Ant Design 6 纯白后台风 + 系统原生白标题栏，打包单文件超 1.1 MB，缺少你习惯的暖纸三主题、无边框自定义标题栏、原生 WebView 缩放、双栏设置中心与暖纸浮卡自定义右键菜单。
+4. **存在 7 项实盘缺陷**：含表格在线链接页面不存在（原 `TODO.md`）、多空间整库同步被误拒、本地打开表格拼错 `.md`、嵌套文档漏删 `_assets/`、导出轮询缺超时、跳过文档进度不到 100%、非 Tauri 预览看不了本地图片。
+
+### 总体打算怎么干
+
+按「先后端内核 → 再双宿外衣（MCP + Tauri）→ 再前端底座与壳层 → 再业务工作台 → 最后构建与全链路验收」拆为 6 个可独立验收交付的中步骤（`2.1`–`2.6`），全部在两级分支 `master → step/2 → step/2.M` 上逐小步验收留痕。
+
+### 明确不碰什么（红线）
+
+- **不删历史文档**：原样保留 `openspec/`、`.claude/`、`.cursor/`、`TODO.md`、`DONE.md`、`CLAUDE.md` 供复核。
+- **不破坏用户已有同步数据**：保持同步目录内的 `.feishu-sync-manifest.json`、`.freshness-metadata.db` 与 `<Space>/<Folder>/<Title>.md/.xlsx` 目录规范 100% 兼容，并对旧版 `%APPDATA%\com.feishu-docs-sync\` 的配置与登录态做自动无痛迁移（只复制不删除旧文件）。
+- **不经 MCP 泄露凭据**：任何 MCP 工具返回值均严禁返回明文 `appSecret` 或原始 OAuth token。
+- **不塞远期功能**：定时后台巡检、多账号档案、在线 Diff 等均留在[外置拓展需求](../外置拓展需求/外置拓展需求.md)，本步严禁夹带。
+
+## 结果
+
+尚未开工（2026-12-25 已立案）。
+
+## 施工顺序
+
+| 段 | 文件夹 | 计划做什么 | 实际结果 | 状态 |
+| :---: | :--- | :--- | :--- | :---: |
+| **2.1** | [2.1-纯Rust业务核心与Workspace拆解](2.1-纯Rust业务核心与Workspace拆解/README.md) | 改造 Cargo Workspace、抽离零 `tauri::*` 纯 Rust 核心库、统一数据目录与旧数据迁移、内置纯 Rust OAuth 回调与系统打开安全层、根治后端 6 项缺陷 | 尚未开工 | ⬜ 待开工 |
+| **2.2** | [2.2-纯Rust-MCP服务端与插件封装](2.2-纯Rust-MCP服务端与插件封装/README.md) | 实现 SEP-1865 纯 Rust stdio MCP 服务端（`feishu-docs-sync-mcp.exe`）与 `plugin.json` / `mcp_config.json` / `SKILL.md` / `AGENTS.md` | 尚未开工 | ⬜ 待开工 |
+| **2.3** | [2.3-Tauri无边框桌面薄壳与权限体系](2.3-Tauri无边框桌面薄壳与权限体系/README.md) | 重写 `src-tauri/` 极薄桌面壳，启用无边框阴影窗口、完整 `capabilities`、启动无闪烁原生缩放与窗口几何记忆，移除 `local_agent.rs` | 尚未开工 | ⬜ 待开工 |
+| **2.4** | [2.4-双宿前端传输层与暖纸桌面壳层](2.4-双宿前端传输层与暖纸桌面壳层/README.md) | 重建 `ui/` 目录，移除 `antd`，落地双宿 `Transport` + `HostBridge`、暖纸三主题、离线可变字体、无边框顶栏、右键菜单、状态栏与双栏设置中心 | 尚未开工 | ⬜ 待开工 |
+| **2.5** | [2.5-知识库同步工作台与任务队列重写](2.5-知识库同步工作台与任务队列重写/README.md) | 完整重写空间扁平侧栏、脱钩三态知识库树、搜索筛选、双宿图文 Markdown 预览、任务队列与全局快捷键/关窗拦截 | 尚未开工 | ⬜ 待开工 |
+| **2.6** | [2.6-增量构建脚本与全链路双宿验收](2.6-增量构建脚本与全链路双宿验收/README.md) | 落地 `build-release.ps1` / `link-agy-plugin.ps1`，执行浏览器三主题走查、真机 `.exe` 截屏与 `WM_CLOSE` 3 秒退出、真实 MCP stdio 端到端实测 | 尚未开工 | ⬜ 待开工 |
+
+## 详细材料
+
+- [总施工计划：纯Rust双宿架构与暖纸工作台完全重构](施工计划：纯Rust双宿架构与暖纸工作台完全重构.md)
+- [待修复清单](../待修复清单/待修复清单.md)
+- [外置拓展需求](../外置拓展需求/外置拓展需求.md)
