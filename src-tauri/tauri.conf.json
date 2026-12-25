@@ -1,11 +1,12 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "FlyCat",
-  "version": "0.1.0",
+  "productName": "feishu-docs-sync",
+  "version": "0.2.0",
   "identifier": "com.feishu-docs-sync",
+  "mainBinaryName": "feishu-docs-sync",
   "build": {
     "beforeDevCommand": "npm run dev",
-    "devUrl": "http://localhost:1430",
+    "devUrl": "http://127.0.0.1:1430",
     "beforeBuildCommand": "npm run build",
     "frontendDist": "../dist"
   },
@@ -14,25 +15,28 @@
       {
         "label": "main",
         "title": "飞猫助手",
-        "width": 1200,
-        "height": 800,
-        "minWidth": 960,
-        "minHeight": 640,
+        "width": 1320,
+        "height": 820,
+        "minWidth": 880,
+        "minHeight": 560,
+        "visible": false,
         "resizable": true,
-        "maximizable": true,
-        "minimizable": true,
-        "closable": true,
-        "visible": true,
-        "focus": true,
-        "devtools": true,
-        "titleBarStyle": "Overlay"
+        "decorations": false,
+        "shadow": true
       }
     ],
     "security": {
-      "csp": null
+      "csp": "default-src 'self'; img-src 'self' data: blob: asset: http://asset.localhost https://asset.localhost; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'"
     }
   },
   "bundle": {
-    "active": false
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ]
   }
 }
