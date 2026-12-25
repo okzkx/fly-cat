@@ -8,4 +8,6 @@ pub mod logging;
 pub mod model;
 pub mod render;
 pub mod security;
+pub mod service;
 pub mod storage;
+pub mod sync;
