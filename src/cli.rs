@@ -101,6 +101,15 @@ where
     opts
 }
 
+/// Windows 发布版使用 `windows_subsystem = "windows"` 隐藏黑窗；当显式传 `--version`/`--self-check` 时附着父控制台以打印输出。
+pub fn attach_parent_console_if_needed() {
+    #[cfg(target_os = "windows")]
+    {
+        use windows::Win32::System::Console::{ATTACH_PARENT_PROCESS, AttachConsole};
+        let _ = unsafe { AttachConsole(ATTACH_PARENT_PROCESS) };
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
