@@ -1,7 +1,8 @@
 use crate::model::{
-    ConnectionCheckResult, ConnectionValidation, KnowledgeBaseNode, KnowledgeBaseSpace,
-    SelectedSyncScope, SyncSourceDocument, UserInfo,
+    ConnectionCheckResult, ConnectionValidation, KnowledgeBaseNode, KnowledgeBaseSpace, UserInfo,
 };
+#[cfg(test)]
+use crate::model::{SelectedSyncScope, SyncSourceDocument};
 
 pub fn e2e_fixtures_enabled() -> bool {
     matches!(

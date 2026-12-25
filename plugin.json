@@ -1,0 +1,12 @@
+{
+  "name": "feishu-docs-sync",
+  "displayName": "飞猫助手",
+  "version": "0.2.0",
+  "description": "飞书知识库本地同步工作台（Tauri v2 无边框桌面端 + Antigravity MCP App 双宿复用同一套纯 Rust 核心与暖纸三主题 React 界面）：支持多空间目录树脱钩三态选择、Docx 转 Markdown 与图片本地化、表格/多维表格导出 .xlsx、防限频版本新鲜度检测、双宿图文预览与任务队列管理。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开飞猫助手查看当前飞书知识库同步状态与待更新文档",
+    "在飞猫助手中查看飞书知识库同步任务队列与执行进度",
+    "查询当前飞猫助手已同步的飞书知识空间和本地同步概览"
+  ]
+}

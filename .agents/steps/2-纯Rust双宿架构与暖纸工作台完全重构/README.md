@@ -49,7 +49,7 @@ docs:
 | 段 | 文件夹 | 计划做什么 | 实际结果 | 状态 |
 | :---: | :--- | :--- | :--- | :---: |
 | **2.1** | [2.1-纯Rust业务核心与Workspace拆解](2.1-纯Rust业务核心与Workspace拆解/README.md) | 改造 Cargo Workspace、抽离零 `tauri::*` 纯 Rust 核心库、统一数据目录与旧数据迁移、内置纯 Rust OAuth 回调与系统打开安全层、根治后端 6 项缺陷 | 已落地纯 Rust 核心库并清零 F-01..F-06 后端缺陷（92/92 测试通过） | ✅ 收官 |
-| **2.2** | [2.2-纯Rust-MCP服务端与插件封装](2.2-纯Rust-MCP服务端与插件封装/README.md) | 实现 SEP-1865 纯 Rust stdio MCP 服务端（`feishu-docs-sync-mcp.exe`）与 `plugin.json` / `mcp_config.json` / `SKILL.md` / `AGENTS.md` | 尚未开工 | ⬜ 待开工 |
+| **2.2** | [2.2-纯Rust-MCP服务端与插件封装](2.2-纯Rust-MCP服务端与插件封装/README.md) | 实现 SEP-1865 纯 Rust stdio MCP 服务端（`feishu-docs-sync-mcp.exe`）与 `plugin.json` / `mcp_config.json` / `SKILL.md` / `AGENTS.md` | 已交付无头 MCP 二进制与插件封装（39 项工具 + 真实进程集成测试通过） | ✅ 收官 |
 | **2.3** | [2.3-Tauri无边框桌面薄壳与权限体系](2.3-Tauri无边框桌面薄壳与权限体系/README.md) | 重写 `src-tauri/` 极薄桌面壳，启用无边框阴影窗口、完整 `capabilities`、启动无闪烁原生缩放与窗口几何记忆，移除 `local_agent.rs` | 尚未开工 | ⬜ 待开工 |
 | **2.4** | [2.4-双宿前端传输层与暖纸桌面壳层](2.4-双宿前端传输层与暖纸桌面壳层/README.md) | 重建 `ui/` 目录，移除 `antd`，落地双宿 `Transport` + `HostBridge`、暖纸三主题、离线可变字体、无边框顶栏、右键菜单、状态栏与双栏设置中心 | 尚未开工 | ⬜ 待开工 |
 | **2.5** | [2.5-知识库同步工作台与任务队列重写](2.5-知识库同步工作台与任务队列重写/README.md) | 完整重写空间扁平侧栏、脱钩三态知识库树、搜索筛选、双宿图文 Markdown 预览、任务队列与全局快捷键/关窗拦截 | 尚未开工 | ⬜ 待开工 |

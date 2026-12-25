@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#f8f4d8" stroke="#ddd6b8" stroke-width="2"/>
+  <rect x="10" y="10" width="44" height="44" rx="10" fill="#fcfcf3" stroke="#eae4ca" stroke-width="1.5"/>
+  <!-- 飞猫耳廓 + 文档折页融合轮廓 -->
+  <path d="M19 25L23 16L29 22H35L41 16L45 25V41C45 44.3137 42.3137 47 39 47H25C21.6863 47 19 44.3137 19 41V25Z" fill="#1b568e"/>
+  <!-- 内部暖纸文档条纹与双向同步微光 -->
+  <rect x="25" y="29" width="14" height="2.6" rx="1.3" fill="#fcfcf3"/>
+  <rect x="25" y="34.5" width="10" height="2.6" rx="1.3" fill="#f2eccd"/>
+  <circle cx="38.5" cy="35.8" r="2.2" fill="#16794f"/>
+  <path d="M25 41H34" stroke="#ddd6b8" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

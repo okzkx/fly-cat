@@ -988,7 +988,6 @@ dependencies = [
 name = "feishu-docs-sync"
 version = "0.2.0"
 dependencies = [
- "anyhow",
  "base64 0.22.1",
  "chrono",
  "dirs 6.0.0",
@@ -996,7 +995,6 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.24",
  "trash",
  "ureq",
  "urlencoding",
